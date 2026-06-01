@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Alizay Rehman — Readings & Guidance</title>
+        <meta
+            name="description"
+            content="Readings, energy guidance and sessions with Alizay Rehman. Charges, services and how to book."
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --bg: #f4eee3;
+                --bg-2: #ebe1cf;
+                --card: #fbf8f1;
+                --ink: #20302a;
+                --ink-soft: #4b5a52;
+                --ink-faint: #7a867e;
+                --gold: #a07d3e;
+                --gold-soft: #c7a86a;
+                --sage: #7e8e6a;
+                --line: rgba(32, 48, 42, 0.13);
+                --line-strong: rgba(32, 48, 42, 0.22);
+                --shadow:
+                    0 1px 2px rgba(32, 48, 42, 0.04),
+                    0 12px 30px -16px rgba(32, 48, 42, 0.18);
+                --maxw: 560px;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font-family:
+                    "Hanken Grotesk",
+                    -apple-system,
+                    system-ui,
+                    sans-serif;
+                font-weight: 400;
+                line-height: 1.6;
+                -webkit-font-smoothing: antialiased;
+                font-size: 16px;
+                overflow-x: hidden;
+            }
+
+            /* atmospheric background */
+            .bg-wrap {
+                position: fixed;
+                inset: 0;
+                z-index: -2;
+                overflow: hidden;
+            }
+            .bg-wrap::before {
+                content: "";
+                position: absolute;
+                top: -20%;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 140%;
+                height: 60%;
+                background: radial-gradient(
+                    ellipse at center,
+                    rgba(199, 168, 106, 0.28),
+                    transparent 65%
+                );
+                filter: blur(10px);
+            }
+            .bg-wrap::after {
+                content: "";
+                position: absolute;
+                bottom: -10%;
+                left: -10%;
+                width: 70%;
+                height: 50%;
+                background: radial-gradient(
+                    ellipse at center,
+                    rgba(126, 142, 106, 0.2),
+                    transparent 70%
+                );
+            }
+            /* grain */
+            .grain {
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                opacity: 0.45;
+                pointer-events: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+                mix-blend-mode: multiply;
+            }
+
+            .wrap {
+                max-width: var(--maxw);
+                margin: 0 auto;
+                padding: 0 22px;
+            }
+
+            /* reveal animation */
+            .reveal {
+                opacity: 0;
+                transform: translateY(14px);
+                animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+            }
+            @keyframes rise {
+                to {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+            .d1 {
+                animation-delay: 0.05s;
+            }
+            .d2 {
+                animation-delay: 0.18s;
+            }
+            .d3 {
+                animation-delay: 0.31s;
+            }
+            .d4 {
+                animation-delay: 0.44s;
+            }
+            .d5 {
+                animation-delay: 0.57s;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .reveal {
+                    animation: none;
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+
+            /* ---------- HERO ---------- */
+            header {
+                padding: 54px 0 30px;
+                text-align: center;
+            }
+            .emblem {
+                width: 58px;
+                height: 58px;
+                margin: 0 auto 22px;
+                display: block;
+                color: var(--gold);
+            }
+            .eyebrow {
+                font-size: 11px;
+                letter-spacing: 0.32em;
+                text-transform: uppercase;
+                color: var(--gold);
+                font-weight: 600;
+                margin-bottom: 14px;
+            }
+            h1 {
+                font-family: "Fraunces", serif;
+                font-weight: 500;
+                font-size: clamp(2.4rem, 11vw, 3.2rem);
+                line-height: 1.04;
+                margin: 0 0 16px;
+                letter-spacing: -0.01em;
+            }
+            .titles {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 7px 0;
+                max-width: 420px;
+                margin: 0 auto;
+            }
+            .titles span {
+                font-size: 12.5px;
+                color: var(--ink-soft);
+                padding: 0 12px;
+                position: relative;
+            }
+            .titles span:not(:last-child)::after {
+                content: "";
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 3px;
+                height: 3px;
+                border-radius: 50%;
+                background: var(--gold-soft);
+            }
+
+            /* anchor chips */
+            nav.chips {
+                display: flex;
+                gap: 9px;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin: 30px 0 8px;
+            }
+            nav.chips a {
+                font-size: 12.5px;
+                font-weight: 500;
+                letter-spacing: 0.02em;
+                color: var(--ink);
+                text-decoration: none;
+                padding: 8px 15px;
+                border: 1px solid var(--line-strong);
+                border-radius: 100px;
+                background: rgba(251, 248, 241, 0.6);
+                transition: 0.25s;
+            }
+            nav.chips a:active {
+                background: var(--ink);
+                color: var(--bg);
+            }
+
+            /* section scaffolding */
+            section {
+                padding: 34px 0;
+            }
+            .label {
+                font-size: 11px;
+                letter-spacing: 0.28em;
+                text-transform: uppercase;
+                color: var(--gold);
+                font-weight: 600;
+                margin-bottom: 8px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .label::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: var(--line);
+            }
+            h2 {
+                font-family: "Fraunces", serif;
+                font-weight: 500;
+                font-size: 1.7rem;
+                line-height: 1.15;
+                margin: 0 0 18px;
+                letter-spacing: -0.01em;
+            }
+            p {
+                margin: 0 0 14px;
+                color: var(--ink-soft);
+            }
+            p strong {
+                color: var(--ink);
+                font-weight: 600;
+            }
+
+            /* intro card */
+            .intro {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 18px;
+                padding: 26px 24px;
+                box-shadow: var(--shadow);
+                font-family: "Fraunces", serif;
+                font-weight: 400;
+                font-size: 1.12rem;
+                line-height: 1.6;
+                color: var(--ink);
+                font-style: italic;
+            }
+
+            /* services list */
+            .svc {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+            .svc li {
+                padding: 16px 0;
+                border-bottom: 1px solid var(--line);
+                display: flex;
+                gap: 14px;
+                align-items: flex-start;
+            }
+            .svc li:last-child {
+                border-bottom: none;
+            }
+            .svc .dot {
+                flex: none;
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                margin-top: 8px;
+                background: var(--gold-soft);
+                box-shadow: 0 0 0 4px rgba(199, 168, 106, 0.18);
+            }
+            .svc h3 {
+                font-family: "Hanken Grotesk", sans-serif;
+                font-size: 15.5px;
+                font-weight: 600;
+                margin: 0 0 3px;
+                color: var(--ink);
+            }
+            .svc p {
+                margin: 0;
+                font-size: 14px;
+                color: var(--ink-faint);
+                line-height: 1.5;
+            }
+
+            /* pricing */
+            .price-group {
+                margin-bottom: 22px;
+            }
+            .price-group > h3 {
+                font-family: "Fraunces", serif;
+                font-weight: 500;
+                font-size: 1.18rem;
+                margin: 0 0 4px;
+                color: var(--ink);
+            }
+            .price-group > .sub {
+                font-size: 13px;
+                color: var(--ink-faint);
+                margin: 0 0 12px;
+            }
+            .pcard {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: var(--shadow);
+            }
+            .prow {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 14px;
+                padding: 14px 18px;
+                border-bottom: 1px solid var(--line);
+            }
+            .prow:last-child {
+                border-bottom: none;
+            }
+            .prow .what {
+                font-size: 14.5px;
+                color: var(--ink);
+            }
+            .prow .what small {
+                display: block;
+                font-size: 12px;
+                color: var(--ink-faint);
+                margin-top: 2px;
+                line-height: 1.45;
+            }
+            .prow .amt {
+                font-family: "Fraunces", serif;
+                font-weight: 600;
+                font-size: 17px;
+                color: var(--ink);
+                white-space: nowrap;
+            }
+            .prow .amt .cur {
+                color: var(--gold);
+                font-size: 13px;
+                margin-right: 1px;
+                vertical-align: top;
+            }
+
+            /* booking / payment */
+            .pay {
+                background: linear-gradient(160deg, #27382f, #1b2922);
+                color: #ede4d3;
+                border-radius: 20px;
+                padding: 28px 24px;
+                box-shadow: 0 18px 40px -20px rgba(27, 41, 34, 0.7);
+            }
+            .pay .label {
+                color: var(--gold-soft);
+            }
+            .pay .label::after {
+                background: rgba(237, 228, 211, 0.18);
+            }
+            .pay h2 {
+                color: #f4eee3;
+            }
+            .pay p {
+                color: rgba(237, 228, 211, 0.78);
+                font-size: 14.5px;
+            }
+            .bank {
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(237, 228, 211, 0.16);
+                border-radius: 14px;
+                padding: 16px 18px;
+                margin: 18px 0;
+            }
+            .bank-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 7px 0;
+                font-size: 14px;
+            }
+            .bank-row .k {
+                color: rgba(237, 228, 211, 0.6);
+            }
+            .bank-row .v {
+                color: #f4eee3;
+                font-weight: 600;
+                text-align: right;
+                font-family: "Fraunces", serif;
+            }
+            .steps {
+                counter-reset: s;
+                list-style: none;
+                padding: 0;
+                margin: 18px 0 0;
+            }
+            .steps li {
+                position: relative;
+                padding: 0 0 14px 40px;
+                font-size: 14px;
+                color: rgba(237, 228, 211, 0.82);
+                line-height: 1.5;
+            }
+            .steps li::before {
+                counter-increment: s;
+                content: counter(s);
+                position: absolute;
+                left: 0;
+                top: -2px;
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                font-family: "Fraunces", serif;
+                font-size: 13px;
+                color: #1b2922;
+                background: var(--gold-soft);
+                font-weight: 600;
+            }
+            .steps li:last-child {
+                padding-bottom: 0;
+            }
+
+            /* disclaimer */
+            .disc {
+                background: rgba(160, 125, 62, 0.07);
+                border: 1px solid rgba(160, 125, 62, 0.28);
+                border-radius: 16px;
+                padding: 24px 22px;
+            }
+            .disc .label {
+                color: var(--gold);
+            }
+            .disc ul {
+                margin: 0;
+                padding-left: 18px;
+            }
+            .disc li {
+                font-size: 13.5px;
+                color: var(--ink-soft);
+                margin-bottom: 10px;
+                line-height: 1.55;
+            }
+            .disc li:last-child {
+                margin-bottom: 0;
+            }
+            .disc li strong {
+                color: var(--ink);
+            }
+
+            footer {
+                text-align: center;
+                padding: 36px 0 48px;
+                font-size: 12px;
+                color: var(--ink-faint);
+            }
+            footer .em {
+                width: 26px;
+                height: 26px;
+                margin: 0 auto 14px;
+                display: block;
+                color: var(--gold-soft);
+            }
+            footer a {
+                color: var(--ink-soft);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="bg-wrap"></div>
+        <div class="grain"></div>
+
+        <div class="wrap">
+            <!-- HERO -->
+            <header>
+                <svg
+                    class="emblem reveal d1"
+                    viewBox="0 0 64 64"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <circle
+                        cx="32"
+                        cy="32"
+                        r="13"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                    />
+                    <path
+                        d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l5.5 5.5M44.5 44.5L50 50M50 14l-5.5 5.5M19.5 44.5L14 50"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                    />
+                    <circle cx="32" cy="32" r="3.4" fill="currentColor" />
+                </svg>
+                <div class="eyebrow reveal d1">
+                    Readings &amp; Inner Guidance
+                </div>
+                <h1 class="reveal d2">Alizay Rehman</h1>
+                <div class="titles reveal d3">
+                    <span>Universal &amp; Global Seer</span>
+                    <span>Remote Viewer</span>
+                    <span>Energy Reader</span>
+                    <span>Face Reader</span>
+                    <span>Life Coach</span>
+                </div>
+
+                <nav class="chips reveal d4">
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#charges">Charges</a>
+                    <a href="#book">Book</a>
+                </nav>
+            </header>
+
+            <!-- ABOUT -->
+            <section id="about" class="reveal d5">
+                <div class="label">Why I do this</div>
+                <div class="intro">
+                    Do you feel lost, overwhelmed, or simply in need of clarity?
+                    My sessions are here to offer guidance and quiet, in-depth
+                    support with whatever you are facing right now — to help you
+                    settle your mind, find some positivity, and focus on where
+                    you are headed.
+                </div>
+            </section>
+
+            <!-- SERVICES -->
+            <section id="services">
+                <div class="label">What I can help with</div>
+                <h2>The kinds of readings I offer</h2>
+                <ul class="svc">
+                    <li>
+                        <span class="dot"></span>
+                        <div>
+                            <h3>Mind reading</h3>
+                            <p>
+                                Understanding your current thoughts, patterns,
+                                memories and emotional triggers.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="dot"></span>
+                        <div>
+                            <h3>Clairvoyance &amp; intuition</h3>
+                            <p>
+                                Insight into your past and present, and gentle
+                                guidance toward a better future.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="dot"></span>
+                        <div>
+                            <h3>Energy reading</h3>
+                            <p>
+                                Reading your energy and the energy of those
+                                around you — across career, relationships,
+                                health, finances and life path.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="dot"></span>
+                        <div>
+                            <h3>Remote viewing</h3>
+                            <p>
+                                Sensing situations from a distance, and help
+                                understanding the location of lost objects or
+                                people.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="dot"></span>
+                        <div>
+                            <h3>Face reading</h3>
+                            <p>
+                                Reading what your features reveal about your
+                                nature and current state.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="dot"></span>
+                        <div>
+                            <h3>Voice reading</h3>
+                            <p>
+                                Insight through your voice alone — no name, date
+                                of birth or personal details required.
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- CHARGES -->
+            <section id="charges">
+                <div class="label">Charges &amp; Packages</div>
+                <h2>Session rates</h2>
+                <p style="font-size: 13.5px; margin-bottom: 24px">
+                    All sessions are one-on-one. Each call is timed and ends
+                    exactly at the agreed minutes, so please have your questions
+                    ready beforehand.
+                </p>
+
+                <!-- Regular -->
+                <div class="price-group">
+                    <h3>Regular readings</h3>
+                    <div class="pcard">
+                        <div class="prow">
+                            <span class="what"
+                                >One question over Instagram text<small
+                                    >One particular question only — not a whole
+                                    topic</small
+                                ></span
+                            ><span class="amt"
+                                ><span class="cur">$</span>120</span
+                            >
+                        </div>
+                        <div class="prow">
+                            <span class="what">10 minutes</span
+                            ><span class="amt"
+                                ><span class="cur">$</span>230</span
+                            >
+                        </div>
+                        <div class="prow">
+                            <span class="what">20 minutes</span
+                            ><span class="amt"
+                                ><span class="cur">$</span>290</span
+                            >
+                        </div>
+                        <div class="prow">
+                            <span class="what">40 minutes</span
+                            ><span class="amt"
+                                ><span class="cur">$</span>450</span
+                            >
+                        </div>
+                        <div class="prow">
+                            <span class="what">60 minutes</span
+                            ><span class="amt"
+                                ><span class="cur">$</span>650</span
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students -->
+                <div class="price-group">
+                    <h3>Students</h3>
+                    <p class="sub">
+                        One-on-one reading, up to 12th grade. Valid student ID
+                        required.
+                    </p>
+                    <div class="pcard">
+                        <div class="prow">
+                            <span class="what">15 minutes</span
+                            ><span class="amt"
+                                ><span class="cur">$</span>115</span
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Urgent -->
+                <div class="price-group">
+                    <h3>Urgent slots</h3>
+                    <p class="sub">
+                        One-on-one, upon request and subject to availability.
+                    </p>
+                    <div class="pcard">
+                        <div class="prow">
+                            <span class="what">10 minutes</span
+                            ><span class="amt"
+                                ><span class="cur">$</span>290</span
+                            >
+                        </div>
+                        <div class="prow">
+                            <span class="what">20 minutes</span
+                            ><span class="amt"
+                                ><span class="cur">$</span>350</span
+                            >
+                        </div>
+                        <div class="prow">
+                            <span class="what">40 minutes</span
+                            ><span class="amt"
+                                ><span class="cur">$</span>520</span
+                            >
+                        </div>
+                        <div class="prow">
+                            <span class="what">60 minutes</span
+                            ><span class="amt"
+                                ><span class="cur">$</span>710</span
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialised -->
+                <div class="price-group">
+                    <h3>Specialised sessions</h3>
+                    <div class="pcard">
+                        <div class="prow">
+                            <span class="what"
+                                >Financial guidance<small
+                                    >20 minute session</small
+                                ></span
+                            ><span class="amt"
+                                ><span class="cur">$</span>300</span
+                            >
+                        </div>
+                        <div class="prow">
+                            <span class="what"
+                                >Astral session<small
+                                    >Out-of-body experience, used for finding
+                                    lost items</small
+                                ></span
+                            ><span class="amt"
+                                ><span class="cur">$</span>200</span
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guidance / therapy -->
+                <div class="price-group">
+                    <h3>Guidance sessions</h3>
+                    <div class="pcard">
+                        <div class="prow">
+                            <span class="what"
+                                >One-on-one — Regular<small
+                                    >20 minutes</small
+                                ></span
+                            ><span class="amt"
+                                ><span class="cur">$</span>320</span
+                            >
+                        </div>
+                        <div class="prow">
+                            <span class="what"
+                                >One-on-one — Urgent<small
+                                    >20 minutes</small
+                                ></span
+                            ><span class="amt"
+                                ><span class="cur">$</span>350</span
+                            >
+                        </div>
+                        <div class="prow">
+                            <span class="what"
+                                >Couple's session<small>40 minutes</small></span
+                            ><span class="amt"
+                                ><span class="cur">$</span>600</span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BOOK / PAYMENT -->
+            <section id="book">
+                <div class="pay">
+                    <div class="label">How to book</div>
+                    <h2>Reserve your slot</h2>
+                    <p>
+                        Payment is made in advance via bank transfer to the
+                        account below.
+                    </p>
+
+                    <div class="bank">
+                        <div class="bank-row">
+                            <span class="k">Account title</span
+                            ><span class="v">Alizay Rehman</span>
+                        </div>
+                        <div class="bank-row">
+                            <span class="k">Bank</span
+                            ><span class="v">HBL</span>
+                        </div>
+                        <div class="bank-row">
+                            <span class="k">IBAN</span
+                            ><span class="v">PK90 XXXX XXXX XXXX</span>
+                        </div>
+                    </div>
+
+                    <ol class="steps">
+                        <li>Transfer the amount for the session you'd like.</li>
+                        <li>Send your payment screenshot through Instagram.</li>
+                        <li>
+                            You'll be given a slot according to availability.
+                        </li>
+                        <li>
+                            Keep your questions ready — the call begins and ends
+                            on time.
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- DISCLAIMER -->
+            <section id="disclaimer">
+                <div class="disc">
+                    <div class="label">Please read</div>
+                    <ul>
+                        <li>
+                            Sessions are offered for
+                            <strong
+                                >personal insight, reflection and guidance
+                                only.</strong
+                            >
+                        </li>
+                        <li>
+                            They are
+                            <strong
+                                >not a substitute for professional medical,
+                                mental-health, psychological, legal or financial
+                                advice.</strong
+                            >
+                            For any such matter, please consult a qualified,
+                            licensed professional.
+                        </li>
+                        <li>
+                            Readings do not diagnose, treat or cure any
+                            condition, and no specific outcome is promised or
+                            guaranteed.
+                        </li>
+                        <li>
+                            If you are in crisis or facing an emergency —
+                            including a mental-health emergency or a missing
+                            person — please contact your local emergency
+                            services and the relevant authorities first.
+                        </li>
+                        <li>
+                            Sessions are intended for adults
+                            <strong>18 and over.</strong>
+                        </li>
+                        <li>
+                            All payments are made in advance. Calls are timed
+                            and end at the confirmed duration. Please clarify
+                            the refund and rescheduling policy before booking.
+                        </li>
+                        <li>
+                            By booking a session you confirm that you understand
+                            and accept the above.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <footer>
+                <svg
+                    class="em"
+                    viewBox="0 0 64 64"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <circle
+                        cx="32"
+                        cy="32"
+                        r="13"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    />
+                    <circle cx="32" cy="32" r="3.4" fill="currentColor" />
+                </svg>
+                Alizay Rehman · Readings &amp; Guidance<br />
+                Bookings &amp; enquiries via Instagram
+            </footer>
+        </div>
+    </body>
+</html>
